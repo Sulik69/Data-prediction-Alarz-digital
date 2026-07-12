@@ -1,0 +1,366 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.dash{padding:1.5rem 0}
+.tab-bar{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{padding:7px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:all .15s}
+.tab.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.panel{display:none}.panel.active{display:block}
+.section-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem}
+.metric-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.metric-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.metric-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 10px;font-weight:500;font-size:11px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle;color:var(--color-text-primary)}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.b-green{background:var(--color-background-success);color:var(--color-text-success)}
+.b-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+.b-amber{background:var(--color-background-warning);color:var(--color-text-warning)}
+.b-blue{background:var(--color-background-info);color:var(--color-text-info)}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swot-box{border-radius:var(--border-radius-lg);padding:1rem}
+.swot-box.S{background:var(--color-background-success);border:0.5px solid var(--color-border-success)}
+.swot-box.W{background:var(--color-background-danger);border:0.5px solid var(--color-border-danger)}
+.swot-box.O{background:var(--color-background-info);border:0.5px solid var(--color-border-info)}
+.swot-box.T{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning)}
+.swot-head{font-size:13px;font-weight:500;margin-bottom:.6rem}
+.swot-box.S .swot-head{color:var(--color-text-success)}
+.swot-box.W .swot-head{color:var(--color-text-danger)}
+.swot-box.O .swot-head{color:var(--color-text-info)}
+.swot-box.T .swot-head{color:var(--color-text-warning)}
+.swot-item{font-size:12px;color:var(--color-text-primary);padding:3px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dot-S{background:var(--color-text-success)}
+.dot-W{background:var(--color-text-danger)}
+.dot-O{background:var(--color-text-info)}
+.dot-T{background:var(--color-text-warning)}
+.rec-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1.1rem;margin-bottom:.75rem;display:flex;gap:12px;align-items:flex-start}
+.rec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.rec-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.rec-body{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.priority{font-size:10px;font-weight:500;padding:2px 7px;border-radius:3px;margin-left:6px}
+.p-high{background:var(--color-background-danger);color:var(--color-text-danger)}
+.p-med{background:var(--color-background-warning);color:var(--color-text-warning)}
+.p-low{background:var(--color-background-success);color:var(--color-text-success)}
+.check{color:var(--color-text-success)}
+.cross{color:var(--color-text-danger)}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
+.bar-label{width:110px;color:var(--color-text-secondary);flex-shrink:0}
+.bar-track{flex:1;height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s}
+.bar-val{width:50px;text-align:right;color:var(--color-text-primary);font-weight:500}
+.model-pill{display:inline-block;padding:3px 10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:20px;font-size:11px;color:var(--color-text-secondary);margin:2px}
+.highlight-row td:first-child{font-weight:500}
+.arz-col{background:rgba(14,165,233,0.06)}
+</style>
+
+<div class="dash">
+<h2 class="sr-only">Al-Arz Digital competitive analysis dashboard</h2>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="show('overview')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Overview</button>
+  <button class="tab" onclick="show('comparison')"><i class="ti ti-table" aria-hidden="true"></i> Comparison</button>
+  <button class="tab" onclick="show('swot')"><i class="ti ti-target" aria-hidden="true"></i> SWOT</button>
+  <button class="tab" onclick="show('recs')"><i class="ti ti-bulb" aria-hidden="true"></i> Recommendations</button>
+  <button class="tab" onclick="show('models')"><i class="ti ti-school" aria-hidden="true"></i> Models used</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="panel active">
+  <div class="metric-row">
+    <div class="metric">
+      <div class="metric-label">Al-Arz entry price</div>
+      <div class="metric-val">35K</div>
+      <div class="metric-sub">PKR/month · lowest in market</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Competitors avg entry</div>
+      <div class="metric-val">~43K</div>
+      <div class="metric-sub">PKR equivalent</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Unique features vs rivals</div>
+      <div class="metric-val">6</div>
+      <div class="metric-sub">drone, camera vids, script writing…</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Feature gaps vs rivals</div>
+      <div class="metric-val">4</div>
+      <div class="metric-sub">SEO depth, web dev, email mktg…</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Price-value positioning (mid-tier plans)</div>
+    <div style="margin-top:.5rem">
+      <div class="bar-row"><span class="bar-label">Al-Arz (55K)</span><div class="bar-track"><div class="bar-fill" style="width:82%;background:#0ea5e9"></div></div><span class="bar-val">Value: A</span></div>
+      <div class="bar-row"><span class="bar-label">Blixt (55K)</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:#f59e0b"></div></div><span class="bar-val">Value: C+</span></div>
+      <div class="bar-row"><span class="bar-label">Arham ($999)</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:#ef4444"></div></div><span class="bar-val">Value: D</span></div>
+      <div class="bar-row"><span class="bar-label">Crezno (125K)</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:#10b981"></div></div><span class="bar-val">Value: A+</span></div>
+    </div>
+    <p style="font-size:11px;color:var(--color-text-tertiary);margin-top:.75rem">Value = features per rupee, factoring quantity of deliverables, platform coverage, and production quality</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Platform coverage comparison</div>
+    <table>
+      <thead><tr><th>Platform</th><th>Al-Arz</th><th>Blixt</th><th>Arham</th><th>Crezno</th></tr></thead>
+      <tbody>
+        <tr><td>Facebook & Instagram</td><td class="arz-col"><span class="check">✓</span> All tiers</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>TikTok</td><td class="arz-col"><span class="check">✓</span> Std+</td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>YouTube</td><td class="arz-col"><span class="check">✓</span> Premium</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Google Ads</td><td class="arz-col"><span class="check">✓</span> Std+</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Std+</td></tr>
+        <tr><td>Snapchat Ads</td><td class="arz-col"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Premium</td><td><span class="cross">✗</span></td></tr>
+        <tr><td>SEO</td><td class="arz-col"><span class="badge b-amber">Basic only</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Full</td></tr>
+        <tr><td>Web Dev</td><td class="arz-col"><span class="badge b-amber">Addon only</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Std+</td><td><span class="check">✓</span> All tiers</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- COMPARISON -->
+<div id="comparison" class="panel">
+  <div class="card">
+    <div class="section-title">Full service feature matrix — all competitors</div>
+    <table>
+      <thead>
+        <tr><th style="min-width:150px">Feature</th><th>Al-Arz Basic<br><span style="font-weight:400;color:var(--color-text-info)">Rs.35K</span></th><th>Al-Arz Std<br><span style="font-weight:400;color:var(--color-text-info)">Rs.55K</span></th><th>Al-Arz Prem<br><span style="font-weight:400;color:var(--color-text-info)">Rs.75K</span></th><th>Blixt Std<br><span style="font-weight:400;color:var(--color-text-secondary)">Rs.45K</span></th><th>Blixt Prem<br><span style="font-weight:400;color:var(--color-text-secondary)">Rs.55K</span></th><th>Arham Basic<br><span style="font-weight:400;color:var(--color-text-secondary)">$699</span></th><th>Arham Std<br><span style="font-weight:400;color:var(--color-text-secondary)">$999</span></th><th>Crezno Std<br><span style="font-weight:400;color:var(--color-text-secondary)">Rs.125K</span></th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td colspan="9" style="background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);padding:6px 10px">SOCIAL MEDIA MANAGEMENT</td></tr>
+        <tr><td>Platforms managed</td><td class="arz-col">FB, IG</td><td class="arz-col">FB, IG, TT</td><td class="arz-col">FB,IG,TT,YT</td><td>FB,IG,TT</td><td>FB,IG,TT</td><td>FB,IG</td><td>FB,IG</td><td>FB,IG,LI</td></tr>
+        <tr><td>Post designs/month</td><td class="arz-col">12</td><td class="arz-col">20</td><td class="arz-col">25</td><td>15</td><td>20</td><td>—</td><td>—</td><td>15</td></tr>
+        <tr><td>Animated reels</td><td class="arz-col">2</td><td class="arz-col">4</td><td class="arz-col">6</td><td>5</td><td>10</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+
+        <tr class="highlight-row"><td colspan="9" style="background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);padding:6px 10px">VIDEO PRODUCTION</td></tr>
+        <tr><td>Short reels (business)</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td>5</td><td>10</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Drone videos</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col">1</td><td class="arz-col">2</td><td>Included</td><td>Included</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Camera videos</td><td class="arz-col">1</td><td class="arz-col">2</td><td class="arz-col">3</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Video editing</td><td class="arz-col">2</td><td class="arz-col">4</td><td class="arz-col">6</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Script writing</td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+
+        <tr class="highlight-row"><td colspan="9" style="background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);padding:6px 10px">PAID ADS</td></tr>
+        <tr><td>Meta paid campaigns</td><td class="arz-col">1</td><td class="arz-col">2</td><td class="arz-col">3</td><td>4</td><td>8</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td>1</td></tr>
+        <tr><td>Google Ads</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col">1</td><td class="arz-col">2</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Pixel & tracking</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>CRO</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td></tr>
+
+        <tr class="highlight-row"><td colspan="9" style="background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);padding:6px 10px">CONTENT & BRANDING</td></tr>
+        <tr><td>Content creation</td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Graphic design (print)</td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Google Business Profile</td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+
+        <tr class="highlight-row"><td colspan="9" style="background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);padding:6px 10px">SEO & WEB</td></tr>
+        <tr><td>SEO</td><td class="arz-col"><span class="badge b-amber">Premium add</span></td><td class="arz-col"><span class="badge b-amber">Premium add</span></td><td class="arz-col"><span class="badge b-green">Basic</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="badge b-green">Full</span></td></tr>
+        <tr><td>Web development</td><td class="arz-col"><span class="badge b-amber">Addon</span></td><td class="arz-col"><span class="badge b-amber">Addon</span></td><td class="arz-col"><span class="badge b-amber">Addon</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span> Basic</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Web management</td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td class="arz-col"><span class="check">✓</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        <tr><td>Email marketing</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span></td></tr>
+
+        <tr class="highlight-row"><td colspan="9" style="background:var(--color-background-secondary);font-size:11px;color:var(--color-text-secondary);padding:6px 10px">REPORTING & SUPPORT</td></tr>
+        <tr><td>Progress report</td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col"><span class="cross">✗</span></td><td class="arz-col">Monthly</td><td>Monthly</td><td>Weekly</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>Weekly</td></tr>
+        <tr><td>Data analysis</td><td class="arz-col"><span class="badge b-blue">Addon</span></td><td class="arz-col"><span class="badge b-blue">Addon</span></td><td class="arz-col"><span class="badge b-blue">Addon</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Price comparison (PKR equivalent, mid-tier)</div>
+    <table>
+      <thead><tr><th>Agency</th><th>Entry</th><th>Mid</th><th>Premium</th><th>Focus</th><th>Pricing model</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Al-Arz Digital</strong></td><td class="arz-col"><span class="badge b-green">35,000</span></td><td class="arz-col"><span class="badge b-green">55,000</span></td><td class="arz-col"><span class="badge b-green">75,000</span></td><td>SMM + Video + Content</td><td>Monthly retainer</td></tr>
+        <tr><td>Blixt Marketing</td><td><span class="badge b-amber">45,000</span></td><td><span class="badge b-amber">55,000</span></td><td>—</td><td>Video-first SMM</td><td>Monthly retainer</td></tr>
+        <tr><td>Arham Solutions</td><td><span class="badge b-red">~197K ($699)</span></td><td><span class="badge b-red">~280K ($999)</span></td><td><span class="badge b-red">~364K ($1299)</span></td><td>Paid ads only</td><td>Monthly retainer</td></tr>
+        <tr><td>Crezno</td><td><span class="badge b-gray">65,000</span></td><td><span class="badge b-gray">125,000</span></td><td><span class="badge b-gray">225,000</span></td><td>Full-stack digital</td><td>One-time or 12-mo</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--color-text-tertiary);margin-top:.75rem">Arham prices in USD — likely targeting international clients. Al-Arz is the most affordable local option.</p>
+  </div>
+</div>
+
+<!-- SWOT -->
+<div id="swot" class="panel">
+  <div class="swot-grid" style="margin-bottom:1rem">
+    <div class="swot-box S">
+      <div class="swot-head">💪 Strengths</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Lowest entry price (Rs.35K) in the local market — strong value proposition</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Only agency offering camera + drone video production in packages</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Script writing included — rare differentiator, saves clients time</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Google Ads included from Standard plan — most local rivals skip this</div>
+      <div class="swot-item"><span class="dot dot-S"></span>YouTube management in Premium — unique platform coverage</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Google Business Profile setup included — free local SEO touchpoint</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Graphic design for print materials included — full-cycle creative</div>
+      <div class="swot-item"><span class="dot dot-S"></span>Data Analysis as an addon service — unique in the competitive set</div>
+    </div>
+    <div class="swot-box W">
+      <div class="swot-head">⚠️ Weaknesses</div>
+      <div class="swot-item"><span class="dot dot-W"></span>No SEO in Basic/Standard tiers — Crezno bundles it from entry level</div>
+      <div class="swot-item"><span class="dot dot-W"></span>Web development only as addon, not bundled — creates friction</div>
+      <div class="swot-item"><span class="dot dot-W"></span>No Pixel & Tracking setup — Arham includes this, giving them analytics edge</div>
+      <div class="swot-item"><span class="dot dot-W"></span>No Conversion Rate Optimization (CRO) service offered</div>
+      <div class="swot-item"><span class="dot dot-W"></span>No email marketing in any tier</div>
+      <div class="swot-item"><span class="dot dot-W"></span>Progress reports only in Premium — clients want accountability earlier</div>
+      <div class="swot-item"><span class="dot dot-W"></span>Low Meta ad campaign count in Basic (1 only) vs Blixt's 4</div>
+      <div class="swot-item"><span class="dot dot-W"></span>No influencer outreach, no Snapchat Ads option</div>
+    </div>
+    <div class="swot-box O">
+      <div class="swot-head">🚀 Opportunities</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Bundle basic SEO (3-5 pages) into Standard — closes Crezno's key advantage</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Add Pixel & Tracking as standard feature — easy win for paid ad clients</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Offer web dev mini-bundle at Rs.15–20K addon — turn weakness into upsell</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Position Data Analysis addon as B2B differentiator (no rival offers it)</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Add monthly reporting to Standard tier — trust builder, low cost</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Leverage drone video as flagship differentiator in marketing material</div>
+      <div class="swot-item"><span class="dot dot-O"></span>Target ecommerce businesses — combine web mgmt + paid ads + content</div>
+      <div class="swot-item"><span class="dot dot-O"></span>WhatsApp Business setup could be a low-cost addon (Crezno charges premium)</div>
+    </div>
+    <div class="swot-box T">
+      <div class="swot-head">⚡ Threats</div>
+      <div class="swot-item"><span class="dot dot-T"></span>Crezno is a price-anchored full-stack agency — clients comparing holistically will lean toward them</div>
+      <div class="swot-item"><span class="dot dot-T"></span>Blixt has stronger video production (drone + long-form) at same price point</div>
+      <div class="swot-item"><span class="dot dot-T"></span>Arham targets international/USD clients — could poach premium local market too</div>
+      <div class="swot-item"><span class="dot dot-T"></span>Price-only competition with Blixt at Rs.55K narrows margin on Standard plan</div>
+      <div class="swot-item"><span class="dot dot-T"></span>If Crezno lowers prices or adds video, Al-Arz loses both differentiation pillars</div>
+      <div class="swot-item"><span class="dot dot-T"></span>No client reporting in Basic/Standard → client churn risk if ROI not visible</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">TOWS strategic matrix — turning SWOT into actions</div>
+    <table>
+      <thead><tr><th>Strategy type</th><th>Logic</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-green">S + O</span> Maximize</td><td>Use drone/video strength to target ecommerce</td><td>Create "Ecommerce Growth Package" bundling video + web mgmt + Google Ads</td></tr>
+        <tr><td><span class="badge b-blue">S + T</span> Defend</td><td>Price is a moat vs Crezno</td><td>Add basic SEO to Standard without raising price — undercut Crezno's value proposition</td></tr>
+        <tr><td><span class="badge b-amber">W + O</span> Improve</td><td>Lack of reporting hurts retention</td><td>Add bi-weekly reporting dashboard (even simple) from Standard tier upward</td></tr>
+        <tr><td><span class="badge b-red">W + T</span> Survive</td><td>No Pixel/CRO vs Arham = losing ad clients</td><td>Train a team member in Meta Pixel setup + basic CRO — add to all paid ad packages</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div id="recs" class="panel">
+  <div class="rec-card">
+    <div class="rec-icon" style="background:var(--color-background-danger)"><i class="ti ti-trending-up" style="color:var(--color-text-danger);font-size:16px" aria-hidden="true"></i></div>
+    <div>
+      <div class="rec-title">Add basic SEO to Standard plan <span class="priority p-high">High priority</span></div>
+      <div class="rec-body">On-page SEO for 5 pages + Google Search Console setup costs nothing to deliver but closes the biggest gap vs Crezno. This alone justifies keeping price the same while offering more. Model: Feature Gap Analysis — you have the skill (SEO listed as Other Service), just bundle it.</div>
+    </div>
+  </div>
+  <div class="rec-card">
+    <div class="rec-icon" style="background:var(--color-background-danger)"><i class="ti ti-chart-dots" style="color:var(--color-text-danger);font-size:16px" aria-hidden="true"></i></div>
+    <div>
+      <div class="rec-title">Include Pixel & Tracking in all paid-ad packages <span class="priority p-high">High priority</span></div>
+      <div class="rec-body">Arham includes this by default and it's table stakes for any serious ad buyer. Without it you can't prove ROI to clients. Setup takes 1–2 hours per client. Add it to Basic and charge clients a one-time Rs.5K setup fee. Model: Competitive Parity — meet the baseline before differentiating.</div>
+    </div>
+  </div>
+  <div class="rec-card">
+    <div class="rec-icon" style="background:var(--color-background-warning)"><i class="ti ti-report-analytics" style="color:var(--color-text-warning);font-size:16px" aria-hidden="true"></i></div>
+    <div>
+      <div class="rec-title">Move progress reports to Standard tier <span class="priority p-med">Medium priority</span></div>
+      <div class="rec-body">Blixt offers monthly reports at Rs.45K; Crezno gives weekly reports. Al-Arz gives nothing below Rs.75K. This is a churn risk — clients don't see what they're paying for. Add a simple monthly PDF or WhatsApp summary from Standard upward. This costs 30 min/month per client. Model: Customer Retention Analysis (CLV vs CAC).</div>
+    </div>
+  </div>
+  <div class="rec-card">
+    <div class="rec-icon" style="background:var(--color-background-warning)"><i class="ti ti-drone" style="color:var(--color-text-warning);font-size:16px" aria-hidden="true"></i></div>
+    <div>
+      <div class="rec-title">Market drone + camera video as flagship differentiator <span class="priority p-med">Medium priority</span></div>
+      <div class="rec-body">No other agency except Blixt offers drone video, but Blixt doesn't include camera videos or script writing. Al-Arz's combination of drone + camera + script is unique in the market. Create a dedicated reel showcasing past drone footage — this should be front-and-center in proposals. Model: Blue Ocean Strategy (uncontested feature space).</div>
+    </div>
+  </div>
+  <div class="rec-card">
+    <div class="rec-icon" style="background:var(--color-background-info)"><i class="ti ti-device-analytics" style="color:var(--color-text-info);font-size:16px" aria-hidden="true"></i></div>
+    <div>
+      <div class="rec-title">Position Data Analysis as a B2B premium addon <span class="priority p-low">Longer-term</span></div>
+      <div class="rec-body">Zero competitors offer data analysis. This is your unfair advantage given your background. Package it as "Monthly Performance Audit" at Rs.8–12K/month — campaign ROI breakdown, audience insights, A/B test recommendations. Target businesses already spending Rs.55K+ with you. Model: BCG Portfolio Matrix — this is your "Star" service with high growth potential.</div>
+    </div>
+  </div>
+  <div class="rec-card">
+    <div class="rec-icon" style="background:var(--color-background-success)"><i class="ti ti-package" style="color:var(--color-text-success);font-size:16px" aria-hidden="true"></i></div>
+    <div>
+      <div class="rec-title">Create an "Ecommerce Starter" bundle <span class="priority p-low">Longer-term</span></div>
+      <div class="rec-body">Crezno bundles web dev + DM + SEO for Rs.125K. Al-Arz can compete at Rs.85–95K by bundling Standard plan + web management + basic SEO + product photography script. Target small ecommerce shops that need everything but can't afford Crezno. Model: Porter's Five Forces — reduce buyer power by being the only affordable full-stack alternative.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODELS USED -->
+<div id="models" class="panel">
+  <div class="card">
+    <div class="section-title">Analytical models used in this dashboard</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:1rem">As a learning resource — here's what each model is, why it was used, and what decision it informed.</p>
+
+    <table>
+      <thead><tr><th>Model</th><th>What it is</th><th>How it was applied here</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>SWOT Analysis</strong><br><span class="model-pill">Classic</span></td>
+          <td style="font-size:12px">Internal (Strengths, Weaknesses) vs External (Opportunities, Threats) 2×2 framework</td>
+          <td style="font-size:12px">Mapped Al-Arz's feature set against rivals to identify what's genuinely strong vs what's lagging vs market</td>
+          <td style="font-size:12px">The 4-quadrant SWOT card on the SWOT tab</td>
+        </tr>
+        <tr>
+          <td><strong>TOWS Matrix</strong><br><span class="model-pill">Advanced SWOT</span></td>
+          <td style="font-size:12px">Extends SWOT into 4 strategic directions: SO, ST, WO, WT</td>
+          <td style="font-size:12px">Converted each SWOT quadrant into actual strategic actions, not just observations</td>
+          <td style="font-size:12px">Strategic action table at the bottom of SWOT tab</td>
+        </tr>
+        <tr>
+          <td><strong>Feature Gap Analysis</strong><br><span class="model-pill">Competitive Intel</span></td>
+          <td style="font-size:12px">Systematic comparison of what each competitor offers vs what you offer, row by row</td>
+          <td style="font-size:12px">Built the full feature matrix to surface exactly which features are missing or misaligned</td>
+          <td style="font-size:12px">Comparison table (Comparison tab)</td>
+        </tr>
+        <tr>
+          <td><strong>Price-Value Matrix</strong><br><span class="model-pill">Positioning</span></td>
+          <td style="font-size:12px">Plots price vs delivered value — agencies in top-left (high price, low value) are vulnerable</td>
+          <td style="font-size:12px">Calculated features-per-rupee for mid-tier plans to score each competitor's value rating</td>
+          <td style="font-size:12px">Bar chart in Overview tab</td>
+        </tr>
+        <tr>
+          <td><strong>BCG Portfolio Matrix</strong><br><span class="model-pill">Strategy</span></td>
+          <td style="font-size:12px">Stars (high growth, high share), Cash Cows, Question Marks, Dogs — classifies products by potential</td>
+          <td style="font-size:12px">Used to identify Data Analysis as a "Star" service — high differentiator, high growth potential</td>
+          <td style="font-size:12px">Recommendation #5</td>
+        </tr>
+        <tr>
+          <td><strong>Porter's Five Forces</strong><br><span class="model-pill">Market Structure</span></td>
+          <td style="font-size:12px">Analyzes: rivalry, buyer power, supplier power, substitutes, new entrants</td>
+          <td style="font-size:12px">Identified that buyer power is HIGH (lots of choice at similar price) → need to reduce substitutability</td>
+          <td style="font-size:12px">Ecommerce bundle recommendation</td>
+        </tr>
+        <tr>
+          <td><strong>Blue Ocean Strategy</strong><br><span class="model-pill">Innovation</span></td>
+          <td style="font-size:12px">Find "uncontested market space" — features/segments where no competitor plays</td>
+          <td style="font-size:12px">Drone + Camera + Script + Data Analysis = Al-Arz's unique combination no rival offers</td>
+          <td style="font-size:12px">Recommendation #4 — flagship differentiation</td>
+        </tr>
+        <tr>
+          <td><strong>Competitive Parity</strong><br><span class="model-pill">Baseline check</span></td>
+          <td style="font-size:12px">Identifying the minimum features that all serious players offer — "table stakes"</td>
+          <td style="font-size:12px">Pixel & Tracking is table stakes for any paid ads agency — Al-Arz is below parity here</td>
+          <td style="font-size:12px">Recommendation #2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
